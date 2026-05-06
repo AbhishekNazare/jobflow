@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: jobflow-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/jobflow}
+    username: ${SPRING_DATASOURCE_USERNAME:jobflow}
+    password: ${SPRING_DATASOURCE_PASSWORD:jobflow}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  redis:
+    host: ${SPRING_DATA_REDIS_HOST:redis}
+    port: ${SPRING_DATA_REDIS_PORT:6379}
+
+jobflow:
+  streamKey: ${JOBFLOW_STREAM_KEY:jobflow:jobs}
+  eventsChannel: ${JOBFLOW_EVENTS_CHANNEL:jobflow:events}
+  consumerGroup: ${JOBFLOW_CONSUMER_GROUP:jobflow}
+
+logging:
+  level:
+    org.springframework.data.redis: INFO

@@ -1,0 +1,18 @@
+# OS
+.DS_Store
+
+# Node
+frontend/node_modules
+frontend/.next
+frontend/out
+
+# Java
+**/target
+**/*.iml
+**/.idea
+**/.classpath
+**/.project
+**/.settings
+
+# Env
+.env
